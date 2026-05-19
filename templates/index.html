@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOTHING UNLIMITED HOSTING</title>
+<style>
+/* --- Core Design System --- */
+:root {
+  --bg: #0a0e1a;
+  --card-bg: #111827;
+  --border: rgba(0, 180, 255, 0.5);
+  --accent: #0ea5e9;
+  --text: #e0e8ff;
+  --muted: #94b8ff;
+  --success: #22c55e;
+  --error: #ef4444;
+  --warning: #eab308;
+  --purple: #a855f7;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Particles --- */
+#particles {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.particle {
+  position: absolute;
+  background: rgba(0, 180, 255, 0.3);
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+}
+
+/* --- Layout --- */
+.main-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* --- Header --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 10px 0;
+  animation: fadeInUp 0.5s ease-out;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.brand-logo {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--accent), #0284c7);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+}
+.brand-text {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+}
+.header-actions { display: flex; gap: 10px; }
+
+/* --- Utils --- */
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:active { animation: btnPress 0.2s ease; }
+@keyframes btnPress {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--text);
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #0284c7);
+  color: #fff;
+}
+.card {
+  background: var(--card-bg);
+  border: 2px solid rgba(0, 180, 255, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(0, 180, 255, 0.2);
+  transition: transform 0.2s, box-shadow 0.3s;
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+.card:hover {
+  box-shadow: 0 0 25px rgba(0, 180, 255, 0.4);
+}
+.card-click {
+  animation: cardClick 0.2s ease;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cardClick {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.98); box-shadow: 0 0 30px rgba(0, 180, 255, 0.8); }
+  100% { transform: scale(1); }
+}
+
+/* --- Stats Grid --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.stat-card h3 { font-size: 2.2rem; color: #fff; margin-bottom: 5px; }
+.stat-card p { color: var(--muted); font-size: 0.9rem; }
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.badge-green { background: var(--success); color: #000; }
+.badge-cyan { background: var(--accent); color: #000; }
+
+/* --- Form Elements --- */
+.input-group { margin-bottom: 16px; }
+.input-group label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  padding: 12px;
+  background: #1a2234;
+  border: 2px solid rgba(0, 180, 255, 0.4);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 15px;
+}
+.form-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.select-input {
+  width: 100%;
+  padding: 12px;
+  background: #1a2234;
+  border: 2px solid rgba(0, 180, 255, 0.4);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 15px;
+}
+.upload-zone {
+  border: 2px dashed rgba(0, 180, 255, 0.6);
+  background: #0f1829;
+  padding: 30px;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.upload-zone:hover {
+  border-color: var(--accent);
+  background: #1a2a3a;
+}
+
+/* --- Server List --- */
+.server-card {
+  border-left: 4px solid var(--accent);
+  margin-bottom: 16px;
+  position: relative;
+}
+.server-card.running { border-left-color: var(--success); }
+.server-card.stopped { border-left-color: var(--error); }
+
+.server-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.server-name { font-size: 1.2rem; font-weight: bold; color: #fff; }
+.server-cmd { font-family: monospace; color: var(--muted); font-size: 0.85rem; }
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.status-running {
+  background: var(--success);
+  color: #000;
+  animation: pulseGlow 2s infinite;
+}
+.status-stopped {
+  background: var(--error);
+  color: #fff;
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px #00ff88; }
+  50% { box-shadow: 0 0 25px #00ff88; }
+}
+
+.server-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.btn-start { background: #16a34a; color: #fff; }
+.btn-stop { background: #dc2626; color: #fff; }
+.btn-restart { background: #ca8a04; color: #fff; }
+.btn-logs { background: #0891b2; color: #fff; }
+.btn-settings { background: #7c3aed; color: #fff; }
+.btn-delete { background: #991b1b; color: #fff; width: 100%; margin-top: 8px; border: 2px solid #ff4444; }
+
+/* --- Modals --- */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+.modal.show { display: flex; }
+.modal-content {
+  background: #111827;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  width: 95%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: modalIn 0.3s ease;
+}
+@keyframes modalIn {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Terminal */
+.terminal {
+  background: #000d1a;
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  border-radius: 8px;
+  padding: 12px;
+  height: 300px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #00ff88;
+  white-space: pre-wrap;
+}
+
+/* File List */
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.file-actions { display: flex; gap: 8px; }
+.file-actions button {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.file-actions button:hover { color: #fff; background: rgba(255,255,255,0.2); }
+.file-actions button.danger:hover { background: rgba(239, 68, 68, 0.2); color: var(--error); }
+
+/* Menu Dropdown */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: #1e293b;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 180px;
+  z-index: 10;
+  overflow: hidden;
+}
+.dropdown-content.show { display: block; }
+.dropdown-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.dropdown-item:hover { background: rgba(255,255,255,0.1); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 16px;
+}
+.tab-btn {
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Color Palette */
+.palette-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+}
+.color-popup {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: none;
+  width: 180px;
+}
+.color-popup.show { display: block; }
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin: 5px;
+  cursor: pointer;
+  display: inline-block;
+  border: 2px solid transparent;
+  transition: transform 0.2s;
+}
+.color-swatch:hover { transform: scale(1.1); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #1e293b;
+  border: 1px solid var(--border);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: toastIn 0.3s ease;
+  z-index: 200;
+}
+.toast.success { border-color: var(--success); background: rgba(34, 197, 94, 0.2); }
+.toast.error { border-color: var(--error); background: rgba(239, 68, 68, 0.2); }
+@keyframes toastIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Admin Section */
+.admin-section {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: none;
+}
+.admin-section.show { display: block; }
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<div class="main-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="brand" id="brandBtn">
+      <div class="brand-logo" id="brandLogo">N</div>
+      <div class="brand-text" id="siteName">NOTHING HOSTING</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" onclick="logout()">Logout</button>
+    </div>
+    <!-- Color Palette -->
+    <div class="palette-btn" onclick="togglePalette()">🎨
+      <div class="color-popup" id="colorPopup">
+        <div class="color-swatch" style="background:#0ea5e9" onclick="setColor('#0ea5e9')"></div>
+        <div class="color-swatch" style="background:#ef4444" onclick="setColor('#ef4444')"></div>
+        <div class="color-swatch" style="background:#eab308" onclick="setColor('#eab308')"></div>
+        <div class="color-swatch" style="background:#22c55e" onclick="setColor('#22c55e')"></div>
+        <div class="color-swatch" style="background:#ec4899" onclick="setColor('#ec4899')"></div>
+        <div class="color-swatch" style="background:#a855f7" onclick="setColor('#a855f7')"></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="color: var(--muted); margin-bottom: 24px; text-align: center;">Free forever • No limits • High performance</p>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="card stat-card" onclick="animCard(this)">
+      <h3 id="statTotal">0</h3>
+      <p>Total Servers</p>
+    </div>
+    <div class="card stat-card" onclick="animCard(this)">
+      <h3 id="statRunning">0</h3>
+      <p>Running Servers</p>
+    </div>
+    <div class="card stat-card" onclick="animCard(this)">
+      <h3>∞</h3>
+      <p>Server Limit</p>
+      <span class="badge badge-cyan">UNLIMITED</span>
+    </div>
+    <div class="card stat-card" onclick="animCard(this)">
+      <h3>FREE</h3>
+      <p>Forever Free</p>
+      <span class="badge badge-green">NO CHARGES</span>
+    </div>
+  </div>
+
+  <!-- Create Server -->
+  <div class="card" style="animation-delay: 0.2s">
+    <h2 style="color: #fff; margin-bottom: 16px;">➕ Create New Server</h2>
+    <form id="createForm" onsubmit="createServer(event)">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="input-group">
+          <label>Server Name</label>
+          <input type="text" class="form-input" id="newName" placeholder="my-awesome-bot" required>
+        </div>
+        <div class="input-group">
+          <label>Start Command</label>
+          <select class="select-input" id="newCmd">
+            <option value="python main.py">python main.py</option>
+            <option value="python app.py">python app.py</option>
+            <option value="python3 main.py">python3 main.py</option>
+            <option value="python3 app.py">python3 app.py</option>
+            <option value="custom">Custom...</option>
+          </select>
+          <input type="text" class="form-input" id="customCmd" placeholder="Enter custom command" style="display:none; margin-top:8px;">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Port (Optional)</label>
+        <input type="number" class="form-input" id="newPort" placeholder="8080">
+      </div>
+      
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <div style="color: var(--accent); font-size: 40px; margin-bottom: 10px;">☁️</div>
+        <div style="color: #fff; font-weight: bold;">Upload Your Files</div>
+        <div style="color: var(--muted); font-size: 13px;">ZIP • .py • .json — Max 100MB</div>
+        <div id="uploadFileName" style="color: var(--success); margin-top: 8px;"></div>
+      </div>
+      <input type="file" id="fileInput" accept=".zip,.py,.json" style="display:none" onchange="showFileName(this)">
+      
+      <div class="input-group">
+        <label>🔒 Server Password (Optional)</label>
+        <input type="password" class="form-input" id="newPw" placeholder="Leave empty for no password">
+      </div>
+      
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 16px; margin-top: 10px;">
+        ⚡ Create Server
+      </button>
+    </form>
+  </div>
+
+  <!-- Server List -->
+  <div style="margin-top: 30px;">
+    <h2 style="color: #fff; margin-bottom: 16px;">📋 Your Servers</h2>
+    <div id="serverList"></div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-section card" id="adminPanel">
+    <h2 style="color: #fff; margin-bottom: 16px;">🛡️ Admin Panel</h2>
+    <div class="input-group">
+      <label>Site Name</label>
+      <input type="text" class="form-input" id="adminSiteName">
+    </div>
+    <div class="input-group">
+      <label>Logo URL</label>
+      <input type="text" class="form-input" id="adminLogo">
+    </div>
+    <div class="input-group">
+      <label>Change Login Password</label>
+      <input type="password" class="form-input" id="adminPw" placeholder="New Password">
+    </div>
+    <div class="input-group">
+      <label>Admin Secret Code</label>
+      <input type="text" class="form-input" id="adminCode">
+    </div>
+    <div class="input-group">
+      <label>Auto Login</label>
+      <select class="select-input" id="adminAutoLogin">
+        <option value="true">YES</option>
+        <option value="false">NO</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="saveAdminSettings()">Save Settings</button>
+  </div>
+</div>
+
+<!-- Logs Modal -->
+<div class="modal" id="logsModal">
+  <div class="modal-content" style="max-width: 900px;">
+    <div class="modal-header">
+      <h3 id="logsTitle" style="color: #fff;">Server Logs</h3>
+      <button class="btn btn-outline" onclick="closeModal('logsModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="terminal" id="logTerminal"></div>
+      <div style="margin-top: 12px; display: flex; gap: 10px;">
+        <input type="text" class="form-input" id="cmdInput" placeholder="e.g. pip install requests">
+        <button class="btn btn-primary" onclick="runCmd()">Run</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal" id="settingsModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="color: #fff;">Server Settings</h3>
+      <button class="btn btn-outline" onclick="closeModal('settingsModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('console', this)">CONSOLE</button>
+        <button class="tab-btn" onclick="switchTab('files', this)">FILES</button>
+        <button class="tab-btn" onclick="switchTab('config', this)">CONFIG</button>
+      </div>
+      
+      <div id="tab-console" class="tab-content active">
+        <div class="terminal" id="settingsConsole"></div>
+      </div>
+      
+      <div id="tab-files" class="tab-content">
+        <h4 style="color:#fff; margin-bottom:8px;">📤 Upload More Files</h4>
+        <div class="upload-zone" style="padding:20px" onclick="document.getElementById('extraFile').click()">
+          Click or Drag files here
+        </div>
+        <input type="file" id="extraFile" style="display:none" onchange="uploadMore(this)">
+        
+        <h4 style="color:#fff; margin:16px 0 8px 0;">Project Files</h4>
+        <div id="filesList"></div>
+        
+        <button class="btn btn-outline" style="margin-top:16px; width:100%" onclick="downloadArchive()">
+          📦 Download All as ZIP
+        </button>
+      </div>
+      
+      <div id="tab-config" class="tab-content">
+        <div class="input-group">
+          <label>Start Command</label>
+          <input type="text" class="form-input" id="cfgCmd">
+        </div>
+        <div class="input-group">
+          <label>Port</label>
+          <input type="text" class="form-input" id="cfgPort">
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="saveConfig()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- File Editor Modal -->
+<div class="modal" id="editorModal">
+  <div class="modal-content" style="max-width: 900px; height: 90vh;">
+    <div class="modal-header">
+      <h3 style="color: #fff;">Edit File</h3>
+      <button class="btn btn-outline" onclick="closeModal('editorModal')">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex; flex-direction:column;">
+      <textarea id="codeEditor" style="flex:1; width:100%; background:#0d1117; color:#fff; border:1px solid #333; font-family:monospace; padding:10px;"></textarea>
+      <button class="btn btn-primary" style="margin-top:10px" onclick="saveFile()">Save File</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Code Modal -->
+<div class="modal" id="adminCodeModal">
+  <div class="modal-content" style="max-width: 400px;">
+    <div class="modal-header">
+      <h3 style="color: #fff;">🔐 Admin Access</h3>
+    </div>
+    <div class="modal-body" style="text-align: center;">
+      <p style="color: var(--muted); margin-bottom: 16px;">Enter Admin Code</p>
+      <input type="password" class="form-input" id="adminCodeInput" placeholder="Secret Code">
+      <button class="btn btn-primary" style="width:100%; margin-top:16px" onclick="verifyAdmin()">Verify</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- Sound Engine ---
+const SoundFX = {
+  ctx: null,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+  play(type) {
+    try {
+      this.init();
+      const o = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      o.connect(g); g.connect(this.ctx.destination);
+      
+      const types = {
+        click: { f: 800, d: 0.05, w: 'sine', v: 0.15 },
+        start: { f: 523, d: 0.2, w: 'sine', v: 0.2 },
+        stop: { f: 300, d: 0.2, w: 'sawtooth', v: 0.15 },
+        success: { f: 880, d: 0.2, w: 'sine', v: 0.2 },
+        error: { f: 150, d: 0.4, w: 'sawtooth', v: 0.2 },
+        open: { f: 600, d: 0.1, w: 'sine', v: 0.1 },
+        pop: { f: 1200, d: 0.05, w: 'sine', v: 0.1 }
+      };
+      
+      const t = types[type] || types.click;
+      o.type = t.w;
+      o.frequency.value = t.f;
+      g.gain.value = t.v;
+      
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + t.d);
+      o.stop(this.ctx.currentTime + t.d);
+    } catch(e) {}
+  }
+};
+
+// --- Global State ---
+let currentServer = null;
+let logSource = null;
+let clickCount = 0;
+let clickTimer = null;
+
+// --- Init ---
+document.addEventListener('DOMContentLoaded', () => {
+  initParticles();
+  loadServers();
+  loadTheme();
+  
+  // Check auth
+  fetch('/api/check-auth').then(r => r.json()).then(d => {
+    if(!d.authenticated) window.location.href = '/login';
+  });
+  
+  // Load admin settings if unlocked
+  fetch('/api/admin/settings').then(r => r.json()).then(d => {
+    document.getElementById('adminSiteName').value = d.site_name || '';
+    document.getElementById('adminLogo').value = d.logo_url || '';
+    document.getElementById('adminCode').value = d.admin_code || '60';
+    document.getElementById('adminAutoLogin').value = d.auto_login ? 'true' : 'false';
+    document.getElementById('siteName').textContent = d.site_name || 'NOTHING HOSTING';
+    if(d.logo_url) {
+      document.getElementById('brandLogo').innerHTML = `<img src="${d.logo_url}" style="width:100%;height:100%;border-radius:8px;object-fit:cover">`;
+    }
+  });
+});
+
+// --- Particles ---
+function initParticles() {
+  const c = document.getElementById('particles');
+  for(let i=0; i<20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = Math.random() * 5 + 's';
+    c.appendChild(p);
+  }
+}
+
+// --- Theme ---
+function togglePalette() {
+  document.getElementById('colorPopup').classList.toggle('show');
+  SoundFX.play('click');
+}
+function setColor(c) {
+  document.documentElement.style.setProperty('--accent', c);
+  document.documentElement.style.setProperty('--border', c + '80');
+  localStorage.setItem('theme-color', c);
+  SoundFX.play('pop');
+  document.getElementById('colorPopup').classList.remove('show');
+}
+function loadTheme() {
+  const c = localStorage.getItem('theme-color');
+  if(c) setColor(c);
+}
+
+// --- Admin Access ---
+document.getElementById('brandBtn').addEventListener('click', () => {
+  clickCount++;
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => { clickCount = 0; }, 3000);
+  
+  if(clickCount >= 15) {
+    clickCount = 0;
+    SoundFX.play('open');
+    document.getElementById('adminCodeModal').classList.add('show');
+  }
+});
+
+async function verifyAdmin() {
+  const code = document.getElementById('adminCodeInput').value;
+  const res = await fetch('/api/admin/verify', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({code})
+  });
+  
+  if(res.ok) {
+    SoundFX.play('success');
+    closeModal('adminCodeModal');
+    document.getElementById('adminPanel').classList.add('show');
+    document.getElementById('adminPanel').scrollIntoView({behavior: 'smooth'});
+  } else {
+    SoundFX.play('error');
+    document.getElementById('adminCodeInput').style.borderColor = 'var(--error)';
+  }
+}
+
+async function saveAdminSettings() {
+  SoundFX.play('click');
+  const data = {
+    site_name: document.getElementById('adminSiteName').value,
+    logo_url: document.getElementById('adminLogo').value,
+    admin_code: document.getElementById('adminCode').value,
+    auto_login: document.getElementById('adminAutoLogin').value === 'true',
+    new_password: document.getElementById('adminPw').value || null
+  };
+  
+  await fetch('/api/admin/settings', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
+  
+  SoundFX.play('success');
+  toast('Settings saved!', 'success');
+  location.reload();
+}
+
+// --- Servers ---
+async function loadServers() {
+  const res = await fetch('/api/servers');
+  const servers = await res.json();
+  
+  // Animate stats
+  animateValue('statTotal', 0, servers.length, 1000);
+  animateValue('statRunning', 0, servers.filter(s => s.status === 'running').length, 1000);
+  
+  const list = document.getElementById('serverList');
+  if(servers.length === 0) {
+    list.innerHTML = '<div style="text-align:center; color:var(--muted); padding:40px;">No servers yet. Create one above!</div>';
+    return;
+  }
+  
+  list.innerHTML = servers.map(s => `
+    <div class="card server-card ${s.status}" id="srv-${s.id}">
+      <div class="server-header">
+        <div>
+          <div class="server-name">${escapeHtml(s.name)}</div>
+          <div class="server-cmd">${escapeHtml(s.command)}</div>
+          <div style="color: var(--muted); font-size: 12px; margin-top:4px;">Created: ${s.created}</div>
+        </div>
+        <span class="status-badge status-${s.status}">${s.status.toUpperCase()}</span>
+      </div>
+      
+      <div class="server-actions">
+        ${s.status === 'stopped' ? `<button class="btn btn-start" onclick="startServer('${s.id}')">▶ Start</button>` : ''}
+        ${s.status === 'running' ? `<button class="btn btn-stop" onclick="stopServer('${s.id}')">■ Stop</button>` : ''}
+        <button class="btn btn-restart" onclick="restartServer('${s.id}')">↺ Restart</button>
+        <button class="btn btn-logs" onclick="openLogs('${s.id}', '${escapeHtml(s.name)}')"> >_ Logs</button>
+        <button class="btn btn-settings" onclick="openSettings('${s.id}')">⚙ Settings</button>
+        <button class="btn btn-delete" onclick="deleteServer('${s.id}')">🗑 Delete Project</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function animateValue(id, start, end, duration) {
+  const el = document.getElementById(id);
+  const range = end - start;
+  const startTime = performance.now();
+  
+  function update(currTime) {
+    const elapsed = currTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    el.textContent = Math.floor(start + range * progress);
+    if(progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// --- Create Server ---
+function showFileName(input) {
+  document.getElementById('uploadFileName').textContent = input.files[0]?.name || '';
+  SoundFX.play('pop');
+}
+
+document.getElementById('newCmd').onchange = function() {
+  document.getElementById('customCmd').style.display = this.value === 'custom' ? 'block' : 'none';
+};
+
+async function createServer(e) {
+  e.preventDefault();
+  SoundFX.play('click');
+  
+  const fd = new FormData();
+  fd.append('name', document.getElementById('newName').value);
+  fd.append('command', document.getElementById('newCmd').value === 'custom' ? document.getElementById('customCmd').value : document.getElementById('newCmd').value);
+  fd.append('port', document.getElementById('newPort').value);
+  fd.append('password', document.getElementById('newPw').value);
+  if(document.getElementById('fileInput').files[0]) {
+    fd.append('file', document.getElementById('fileInput').files[0]);
+  }
+  
+  try {
+    const res = await fetch('/api/create-server', { method: 'POST', body: fd });
+    const data = await res.json();
+    if(data.success) {
+      SoundFX.play('success');
+      toast('Server created!', 'success');
+      loadServers();
+      document.getElementById('createForm').reset();
+      document.getElementById('uploadFileName').textContent = '';
+    } else {
+      throw new Error(data.error);
+    }
+  } catch(err) {
+    SoundFX.play('error');
+    toast(err.message, 'error');
+  }
+}
+
+// --- Actions ---
+async function startServer(id) {
+  SoundFX.play('start');
+  await fetch(`/api/server/${id}/start`, { method: 'POST' });
+  loadServers();
+}
+
+async function stopServer(id) {
+  SoundFX.play('stop');
+  await fetch(`/api/server/${id}/stop`, { method: 'POST' });
+  loadServers();
+}
+
+async function restartServer(id) {
+  SoundFX.play('click');
+  await fetch(`/api/server/${id}/restart`, { method: 'POST' });
+  loadServers();
+}
+
+async function deleteServer(id) {
+  if(!confirm('Delete this server permanently?')) return;
+  SoundFX.play('error');
+  await fetch(`/api/server/${id}/delete`, { method: 'POST' });
+  
+  const card = document.getElementById(`srv-${id}`);
+  card.style.transition = 'all 0.3s';
+  card.style.opacity = '0';
+  card.style.transform = 'scale(0.9)';
+  setTimeout(() => {
+    card.remove();
+    loadServers();
+  }, 300);
+}
+
+// --- Logs ---
+function openLogs(id, name) {
+  SoundFX.play('open');
+  currentServer = id;
+  document.getElementById('logsTitle').textContent = name + ' - Logs';
+  document.getElementById('logTerminal').textContent = 'Connecting...';
+  document.getElementById('logsModal').classList.add('show');
+  
+  if(logSource) logSource.close();
+  logSource = new EventSource(`/api/server/${id}/logs`);
+  logSource.onmessage = e => {
+    const term = document.getElementById('logTerminal');
+    term.textContent += '\n' + JSON.parse(e.data);
+    term.scrollTop = term.scrollHeight;
+  };
+}
+
+async function runCmd() {
+  const cmd = document.getElementById('cmdInput').value;
+  if(!cmd) return;
+  SoundFX.play('click');
+  
+  const res = await fetch(`/api/server/${currentServer}/command`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({cmd})
+  });
+  const data = await res.json();
+  document.getElementById('logTerminal').textContent += '\n> ' + cmd + '\n' + (data.output || '');
+}
+
+// --- Settings ---
+async function openSettings(id) {
+  SoundFX.play('open');
+  currentServer = id;
+  document.getElementById('settingsModal').classList.add('show');
+  
+  // Load config
+  const files = await fetch(`/api/server/${id}/files`).then(r => r.json());
+  const fileList = document.getElementById('filesList');
+  
+  if(files.length === 0) {
+    fileList.innerHTML = '<div style="color:var(--muted)">No files</div>';
+  } else {
+    fileList.innerHTML = files.map(f => `
+      <div class="file-row">
+        <span>📄 ${escapeHtml(f.name)} <span style="color:var(--muted); font-size:11px">(${formatSize(f.size)})</span></span>
+        <div class="dropdown">
+          <button onclick="this.nextElementSibling.classList.toggle('show')">⋮</button>
+          <div class="dropdown-content">
+            <div class="dropdown-item" onclick="editFile('${escapeHtml(f.name)}')">✏️ Edit</div>
+            <div class="dropdown-item" onclick="renameFile('${escapeHtml(f.name)}')">✎ Rename</div>
+            <div class="dropdown-item" onclick="downloadFile('${escapeHtml(f.name)}')">⬇️ Download</div>
+            <div class="dropdown-item danger" onclick="deleteFile('${escapeHtml(f.name)}')">🗑️ Delete</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function switchTab(tab, btn) {
+  SoundFX.play('click');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+async function uploadMore(input) {
+  if(!input.files[0]) return;
+  SoundFX.play('click');
+  
+  const fd = new FormData();
+  fd.append('file', input.files[0]);
+  
+  await fetch(`/api/server/${currentServer}/upload-more`, { method: 'POST', body: fd });
+  SoundFX.play('success');
+  toast('File uploaded!', 'success');
+  openSettings(currentServer); // Refresh
+}
+
+async function editFile(name) {
+  SoundFX.play('open');
+  const res = await fetch(`/api/server/${currentServer}/files/read?file=${encodeURIComponent(name)}`);
+  const data = await res.json();
+  
+  document.getElementById('codeEditor').value = data.content || '';
+  document.getElementById('editorModal').classList.add('show');
+  
+  window.currentEditFile = name;
+}
+
+async function saveFile() {
+  SoundFX.play('click');
+  const content = document.getElementById('codeEditor').value;
+  
+  await fetch(`/api/server/${currentServer}/files/edit`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ file: window.currentEditFile, content })
+  });
+  
+  SoundFX.play('success');
+  toast('File saved!', 'success');
+  closeModal('editorModal');
+}
+
+async function renameFile(name) {
+  const newName = prompt('New name:', name);
+  if(!newName) return;
+  
+  await fetch(`/api/server/${currentServer}/files/rename`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ old: name, new: newName })
+  });
+  
+  SoundFX.play('success');
+  openSettings(currentServer);
+}
+
+function downloadFile(name) {
+  SoundFX.play('click');
+  window.open(`/api/server/${currentServer}/files/download?file=${encodeURIComponent(name)}`);
+}
+
+async function deleteFile(name) {
+  if(!confirm('Delete ' + name + '?')) return;
+  SoundFX.play('error');
+  
+  await fetch(`/api/server/${currentServer}/files/delete`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ file: name })
+  });
+  
+  openSettings(currentServer);
+}
+
+function downloadArchive() {
+  SoundFX.play('click');
+  window.open(`/api/server/${currentServer}/files/archive`);
+}
+
+// --- Utils ---
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+  if(id === 'logsModal' && logSource) logSource.close();
+}
+
+function toast(msg, type) {
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+function escapeHtml(str) {
+  if(!str) return '';
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function formatSize(bytes) {
+  if(bytes < 1024) return bytes + ' B';
+  if(bytes < 1024000) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1024000).toFixed(1) + ' MB';
+}
+
+function animCard(el) {
+  el.classList.add('card-click');
+  SoundFX.play('click');
+  setTimeout(() => el.classList.remove('card-click'), 200);
+}
+
+async function logout() {
+  await fetch('/api/logout', {method: 'POST'});
+  window.location.href = '/login';
+}
+
+// Click outside to close modals
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', e => {
+    if(e.target === m) closeModal(m.id);
+  });
+});
+</script>
+</body>
+</html>
